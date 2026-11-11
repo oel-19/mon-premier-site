@@ -10,23 +10,23 @@
 
 <body>
 
-    <header>
+    <header id="accueil">
         <h1>Bienvenue sur mon site</h1>
 
         <nav>
-            <a href="#">Accueil</a>
-            <a href="#">À propos</a>
-            <a href="#">Contact</a>
+           <a href="#accueil">Accueil</a>
+           <a href="#apropos">À propos</a>
+            <a href="#contact">Contact</a>
         </nav>
     </header>
 
     <main>
 
-        <section>
+        <section id="apropos">
             <h2>À propos de moi</h2>
 
             <p class="important">
-                Je m'appelle Aymard Oel Mondjot.
+                Je m'appelle Aymard Oel MONDJOT.
                 Je suis en formation pour devenir développeur web professionnel.
             </p>
         </section>
@@ -76,7 +76,7 @@
 
                 <div class="projet">
                     <h3 class="titre-projet">Ma page GitHub</h3>
-
+<img src="image/ma-page-github-fond-vert-jaune.png" alt="Capture de ma page GitHub">
                     <p>
                         Ma page GitHub où je présente mes projets et mon apprentissage en développement web.
                     </p>
@@ -98,6 +98,35 @@
             </div>
         </section>
 
+<section id="contact">
+    <h2>Me contacter</h2>
+
+    <p>Vous souhaitez échanger avec moi sur un projet web ?</p>
+    <form id="formulaire-contact">
+
+    <label for="nom">Votre nom :</label>
+    <input type="text" id="nom" name="from_name" placeholder="Entrez votre nom" required>
+
+    <label for="email">Votre adresse e-mail :</label>
+    <input type="email" id="email" name="reply_to" placeholder="exemple@email.com" required>
+
+    <label for="message-contact">Votre message :</label>
+    <textarea id="message-contact" name="message" placeholder="Écrivez votre message..." required></textarea>
+
+    <button type="submit">Envoyer</button>
+
+</form>
+
+<p id="confirmation"></p>
+
+    <p>
+        Email : mondjotayma16@gmail.com
+    </p>
+
+    <p>
+        GitHub : <a href="https://github.com/oel-19">Mon profil GitHub</a>
+    </p>
+</section>
     </main>
 
     <footer>
@@ -125,6 +154,7 @@
    <h3 id="titreHistorique">Historique (0 calcul)</h3>
 <div id="historique"></div>
 <button id="viderHistorique">🗑️ Vider l'historique</button> 
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="js/script.js"></script>
 
 </body>

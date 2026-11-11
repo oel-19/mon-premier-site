@@ -224,3 +224,73 @@ console.log(projetsTest);
 const projetsTermines = projetsTest.filter(projet => projet.termine);
 
 console.log(projetsTermines);
+// ============================
+// NAVIGATION ACTIVE
+// ============================
+
+const liensMenu = document.querySelectorAll("nav a");
+const sections = document.querySelectorAll("#accueil, #apropos, #contact");
+const observateur = new IntersectionObserver(function(entrees) {
+
+    entrees.forEach(function(entree) {
+
+        if (entree.isIntersecting) {
+            const idSection = entree.target.id;
+
+            liensMenu.forEach(function(lien) {
+                lien.classList.remove("actif");
+            });
+
+            const lienActif = document.querySelector(
+                'nav a[href="#' + idSection + '"]'
+            );
+
+            if (lienActif) {
+                lienActif.classList.add("actif");
+            }
+        }
+
+    });
+
+}, {
+    threshold: 0.5
+});
+sections.forEach(function(section) {
+    observateur.observe(section);
+});
+// ============================
+// FORMULAIRE DE CONTACT
+// ============================
+
+
+const formulaireContact = document.getElementById("formulaire-contact");
+const confirmationContact = document.getElementById("confirmation");
+
+// Initialiser EmailJS
+emailjs.init({
+    publicKey: "h8NV1grhnOAeJprF7"
+});
+
+// Envoyer le formulaire
+formulaireContact.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    confirmationContact.textContent = "Envoi en cours...";
+    confirmationContact.style.color = "blue";
+
+    emailjs.sendForm(
+        "service_o39pu2u",
+        "template_llvw0eu",
+        formulaireContact
+    )
+    .then(function() {
+        confirmationContact.textContent = "Merci ! Ton message a bien été envoyé.";
+        confirmationContact.style.color = "green";
+        formulaireContact.reset();
+    })
+    .catch(function(error) {
+        confirmationContact.textContent = "Erreur lors de l'envoi. Réessaie.";
+        confirmationContact.style.color = "red";
+        console.error("Erreur EmailJS :", error);
+    });
+});
