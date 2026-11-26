@@ -274,6 +274,11 @@ emailjs.init({
 // Envoyer le formulaire
 formulaireContact.addEventListener("submit", function(e) {
     e.preventDefault();
+    const champPiege = formulaireContact.querySelector('[name="website"]');
+
+if (champPiege.value !== "") {
+    return;
+}
 
     confirmationContact.textContent = "Envoi en cours...";
     confirmationContact.style.color = "blue";

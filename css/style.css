@@ -318,6 +318,17 @@ body.mode-sombre .dernier-calcul {
     border-radius: 8px;
     font-size: 16px;
     font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    transition: 0.3s;
+    outline: none;
+}
+
+/* Effet lorsque l'utilisateur clique dans un champ */
+#formulaire-contact input:focus,
+#formulaire-contact textarea:focus {
+    border-color: green;
+    box-shadow: 0 0 8px rgba(0, 128, 0, 0.25);
+    background-color: white;
 }
 
 #formulaire-contact textarea {
@@ -326,14 +337,19 @@ body.mode-sombre .dernier-calcul {
 }
 
 #formulaire-contact button {
-    padding: 12px;
-    background-color: darkblue;
+    padding: 14px;
+    background-color: green;
     color: white;
     border: none;
     border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 #formulaire-contact button:hover {
-    background-color: green;
+    background-color: darkgreen;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
